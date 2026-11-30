@@ -1,0 +1,1 @@
+<h2>My Orders</h2>{% for o in orders %}<p>#{{ o.tracking_id }} - {{ o.product.title }} - Rs {{ o.total_amount }} - {{ o.order_status }} - Location: {{ o.current_location }} - <a href="/track/{{ o.id }}">Track</a></p>{% endfor %}

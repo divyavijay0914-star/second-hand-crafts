@@ -1,0 +1,20 @@
+<h2>Track Order #{{ order.tracking_id }}</h2>
+<p><b>{{ order.product.title }}</b> - Total Rs {{ order.total_amount }}</p>
+<p>Abhi Kaha Hai: <b>{{ order.current_location }}</b></p>
+<p>Expected: {{ order.expected_delivery }} | Payment: {{ order.payment_method }}</p>
+<h3>Customer Details</h3><p>{{ order.buyer_name }} - {{ order.buyer_phone }}<br>{{ order.buyer_address }}, {{ order.buyer_city }} - {{ order.buyer_pincode }}</p>
+<h3>Seller Details</h3><p>{{ order.seller_name }} - {{ order.seller_phone }}</p>
+<h3>Order Status</h3>
+{% for s in steps %}<p>{% if loop.index0 < current %}Done{% elif loop.index0 == current %}Now{% else %}Pending{% endif %} {{ s }}</p>{% endfor %}
+<form action="/update_shipping/{{ order.id }}" method="POST">
+<select name="status">{% for s in steps %}<option {% if s==order.order_status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><br>
+<input name="location" placeholder="Kaha pahuncha? e.g. Bidar -> Gulbarga" required><br><button>Update Shipping</button></form>
+{% if order.order_status=='Delivered' %}
+<h3>Rate This Product</h3>
+<form action="/review/{{ order.product.id }}" method="POST">
+<input type="hidden" name="order_id" value="{{ order.id }}">
+<input name="name" value="{{ order.buyer_name }}" required>
+<select name="rating"><option value="5">5 Star Super</option><option value="4">4 Star</option><option value="3">3 Star</option><option value="2">2 Star</option><option value="1">1 Star Bad</option></select>
+<input name="comment" placeholder="Product kaisa tha?" required>
+<select name="issue"><option>No Issue - Good Product</option><option>Late Delivery</option><option>Damaged Product</option><option>Wrong Product</option><option>Packing Issue</option></select>
+<button>Submit Review</button></form>{% endif %}

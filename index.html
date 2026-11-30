@@ -1,0 +1,37 @@
+<!-- Home Page - Search + Price Comparison + Product List -->
+<h1>Second Hand Crafts - Bidar</h1>
+{% if session.get('user_name') %}
+  <!-- If User Is Logged In, Show Name -->
+  Hello {{ session['user_name'] }} | <a href="/my_orders">My Orders</a> | <a href="/my_products">My Products</a> | <a href="/logout">Logout</a>
+{% else %}
+  <!-- If Not Logged In, Show Login -->
+  <a href="/login">Login</a> | <a href="/register">Register</a>
+{% endif %}
+<a href="/add">+ Sell Item</a><hr>
+
+<!-- Search Form - Search + Category + Price Filter -->
+<form method="GET">
+<input name="search" placeholder="Search - Example: Biology Book">
+<select name="category"><option value="">All Category</option><option>Books</option><option>Electronics</option><option>Furniture</option><option>Clothes</option></select>
+<input name="min_price" placeholder="Min Price Rs"><input name="max_price" placeholder="Max Price Rs">
+<select name="sort"><option value="">Newest First</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+<button>Search</button>
+</form><hr>
+
+<!-- Product List Loop -->
+{% for p in products %}
+<div style="border:1px solid #ccc;padding:10px;margin:10px">
+{% if p.image %}<img src="/static/uploads/{{ p.image }}" width="150">{% endif %}
+<h3>{{ p.title }} - Rs {{ p.price }}</h3>
+<p>{{ p.category }} | {{ p.condition }} | Location: {{ p.location }}</p>
+<p>Delivery: {{ p.delivery }} | Charge Rs {{ p.delivery_charge }} | Payment: {{ p.payment }}</p>
+{% if p.status=='Sold' %}
+  <!-- If Sold, Show SOLD OUT -->
+  <b style="color:red">SOLD - OUT OF STOCK</b>
+{% else %}
+  <!-- If Available, Show Buy Button -->
+  <b style="color:green">Available</b> <a href="/buy/{{ p.id }}">Buy Now</a>
+{% endif %}
+<a href="/product/{{ p.id }}">View Details</a>
+</div>
+{% else %}<p>No items yet. Be First To Sell!</p>{% endfor %}

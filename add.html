@@ -1,0 +1,15 @@
+<!-- Sell Item Page - Seller Will Add Product -->
+<h2>+ Sell Item</h2>
+<form method="POST" enctype="multipart/form-data">
+<input name="title" placeholder="Title - Example: Biology PUC 1 Textbook" required><br>
+<input name="price" type="number" placeholder="Price - Example: 60" required><br>
+<select name="category"><option>Books</option><option>Electronics</option><option>Furniture</option><option>Clothes</option></select><br>
+<input name="condition" placeholder="Condition - Example: Used - Good Condition" required><br>
+<textarea name="description" placeholder="Description"></textarea><br>
+<select name="payment"><option>Cash + UPI Both</option><option>Cash</option><option>UPI - PhonePe / GPay</option></select><br>
+<input name="location" placeholder="Location - Example: Bidar, Gandhi Chowk" required><br>
+<select name="delivery"><option>Pickup in Bidar - Free</option><option>Home Delivery in Bidar</option><option>Courier</option></select><br>
+<input name="delivery_charge" type="number" placeholder="Delivery Charge - 0 / 50" value="0"><br>
+<input type="file" name="image" required><br>
+<button>Post Item</button>
+</form>

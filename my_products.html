@@ -1,0 +1,1 @@
+<h2>My Products</h2>{% for p in products %}<p>{{ p.title }} - Rs {{ p.price }} - {{ p.status }} - <a href="/edit/{{ p.id }}">Edit</a> | <a href="/delete/{{ p.id }}">Delete</a></p>{% endfor %}

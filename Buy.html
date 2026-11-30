@@ -1,0 +1,11 @@
+<h2>Checkout - {{ product.title }} - Rs {{ product.price }}</h2>
+<form method="POST">
+<h3>Customer Details</h3>
+<input name="name" value="{{ buyer.name if buyer }}" placeholder="Full Name" required><br>
+<input name="phone" value="{{ buyer.phone if buyer }}" placeholder="Phone" required><br>
+<textarea name="address" placeholder="Full Delivery Address" required>{{ buyer.address if buyer }}</textarea><br>
+<input name="city" value="Bidar" required><input name="pincode" placeholder="Pincode 585401" required><br>
+<h3>Payment</h3><select name="payment"><option>COD - Cash on Delivery</option><option>UPI - PhonePe / GPay</option><option>Cash + UPI</option></select><br>
+<p>Total: Rs {{ product.price }} + Delivery Rs {{ product.delivery_charge }} = <b>Rs {{ product.price + product.delivery_charge }}</b></p>
+<button>Place Order</button></form>
+<p>Order ke baad product auto SOLD OUT ho jayega.</p>

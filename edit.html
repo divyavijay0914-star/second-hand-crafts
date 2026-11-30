@@ -1,0 +1,8 @@
+<h2>Edit Product</h2><form method="POST">
+<input name="title" value="{{ product.title }}" required><br>
+<input name="price" value="{{ product.price }}" required><br>
+<input name="condition" value="{{ product.condition }}"><br>
+<textarea name="description">{{ product.description }}</textarea><br>
+<input name="location" value="{{ product.location }}"><br>
+<input name="delivery_charge" value="{{ product.delivery_charge }}"><br>
+<button>Update</button></form>

@@ -1,0 +1,9 @@
+<h2>{{ product.title }} - Rs {{ product.price }} {% if product.status=='Sold' %}SOLD{% else %}Available{% endif %}</h2>
+{% if product.image %}<img src="/static/uploads/{{ product.image }}" width="250">{% endif %}
+<p>{{ product.description }}</p>
+<p>Category: {{ product.category }} | Condition: {{ product.condition }}</p>
+<p>Location: {{ product.location }} | Delivery: {{ product.delivery }} Rs {{ product.delivery_charge }} | Payment: {{ product.payment }}</p>
+<h3>Seller Details</h3><p>{{ product.seller_name }} - {{ product.seller_phone }} - {{ product.seller_address }}</p>
+{% if product.status!='Sold' %}<a href="/buy/{{ product.id }}">Buy Now</a>{% endif %}
+<h3>Reviews {% if avg %}({{ avg }}/5){% endif %}</h3>
+{% for r in product.reviews %}<p>{{ r.rating }}/5 - {{ r.customer_name }}: {{ r.comment }} | Issue: {{ r.issue }}</p>{% endfor %}
